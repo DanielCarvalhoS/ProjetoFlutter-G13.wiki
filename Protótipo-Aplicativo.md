@@ -182,3 +182,5 @@ Indo adiante temos o `Expanded` faz o Container usar o espaço restante da tela.
 
 Assim utilizamos uma `Column` que exibe a imagem do jogo pegando os dados dela da pasta "assets" e o nome e descrições logo em seguida. Já a `InkWell` faz o nome do jogo ser "clicável", que pela ação do toque `onTap` ele vai executar o script fazendo a navegação de ir para a rota "/segunda" pelo `pushNamed`. 
 Esse código é repetido na parte do Uncharted, que apenas alteramos as informações como nome, descrição e imagem.
+
+# Terceiro&Quarto Script (PaginaMadmax e PaginaUncharted)
