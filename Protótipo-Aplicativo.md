@@ -176,9 +176,9 @@ Logo após temos um Container cobre toda a largura da tela e também um `Padding
 o nome "DBC" (com fonte grande);
 
 o título "INSPIRAÇÕES";
-Que fica dentro de uma SizedBox que é básicamente é um espaço fixo na interface do usuário, que ali utilizamos para delimitar o espaço para o nosso título e posteriormente nosso parágrafo.
+Que fica dentro de uma `SizedBox` que é básicamente é um espaço fixo na interface do usuário, que ali utilizamos para delimitar o espaço para o nosso título e posteriormente nosso parágrafo.
 
-Indo adiante temos o `Expanded` faz o Container usar o espaço restante da tela. Dentro ele faz um `Row` que é um widget que organiza seus widgets filhos em uma linha horizontal. Junto do mainAxisAlignment: MainAxisAlignment.spaceEvenly distribui o espaço uniformemente.
+Indo adiante temos o `Expanded` faz o Container usar o espaço restante da tela. Dentro ele faz um `Row` que é um widget que organiza seus widgets filhos em uma linha horizontal. Junto do `mainAxisAlignment: MainAxisAlignment.spaceEvenly` que distribui o espaço uniformemente.
 
 Assim utilizamos uma `Column` que exibe a imagem do jogo pegando os dados dela da pasta "assets" e o nome e descrições logo em seguida. Já a `InkWell` faz o nome do jogo ser "clicável", que pela ação do toque `onTap` ele vai executar o script fazendo a navegação de ir para a rota "/segunda" pelo `pushNamed`. 
 Esse código é repetido na parte do Uncharted, que apenas alteramos as informações como nome, descrição e imagem.
