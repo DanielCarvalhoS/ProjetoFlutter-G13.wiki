@@ -69,8 +69,7 @@ Esse widget foi criado para facilitar a reutilização do mesmo padrão de apres
 
 ---
 
-# Script Esqueleto
-
+# SCRIPT ESQUELETO
 
 ```csharp
 
@@ -276,6 +275,8 @@ Esse componente `JogoDetalhes` é bem modular e foi criado justamente para facil
 
 ---
 
+# SCRIPT MAIN
+
 ```csharp
 
 import 'package:dbc_2/paginamadmax.dart';
@@ -332,6 +333,8 @@ Isso quer dizer que cada rota é uma página específica, por exemplo: `'/segund
 - `()=> PaginaMadmax()` é uma função anônima que cria e retorna o widget PaginaMadmax.
 
 ---
+
+# PAGINA INICIAL
 
 ```csharp
 
@@ -439,6 +442,8 @@ Dentro desse container há um Row (linha horizontal) com alinhamento centralizad
 Esse widget é um componente reutilizável que você importou do arquivo `jogocard.dart`, permitindo que você adicione novos jogos somente criando novos `JogoCards` com as informações necessárias.
 
 ---
+
+# PAGINA MADMAX & PAGINA UNCHARTED
 
 ```csharp
 
