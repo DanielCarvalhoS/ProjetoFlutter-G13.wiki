@@ -1,6 +1,7 @@
 # Video Mostrando funcionalidades
 
 
-https://github.com/user-attachments/assets/6d88a2a8-e475-4675-9f54-9a30f5598652
+https://github.com/user-attachments/assets/cf61fddd-e17f-4f2b-b292-753949426525
+
 
 
