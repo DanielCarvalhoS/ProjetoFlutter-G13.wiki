@@ -69,6 +69,9 @@ Esse widget foi criado para facilitar a reutilização do mesmo padrão de apres
 
 ---
 
+# Script Esqueleto
+
+
 ```csharp
 
 import 'package:flutter/material.dart';
@@ -222,7 +225,9 @@ class JogoDetalhes extends StatelessWidget {
 
 ```
 
-Começamos com um widget chamado `Scaffold`(é a estrutura visual básica que fornece uma estrutura para a implementação do Material Design em um aplicativo.), sendo a base estrutural de uma tela no Flutter. Ele serve como um “esqueleto” onde podemos posicionar os elementos do Material Design, como o aplicativo bar, corpo, botões flutuantes, etc.
+---
+
+- Começamos com um widget chamado `Scaffold`(é a estrutura visual básica que fornece uma estrutura para a implementação do Material Design em um aplicativo.), sendo a base estrutural de uma tela no Flutter. Ele serve como um “esqueleto” onde podemos posicionar os elementos do Material Design, como o aplicativo bar, corpo, botões flutuantes, etc.
 
 Dentro dele, usamos um `SingleChildScrollView`, o qual é um widget que permite a rolagem da tela quando o conteúdo é maior que a altura disponível. Isso é útil para garantir que todos os elementos possam ser vistos mesmo em telas menores.
 
@@ -231,40 +236,289 @@ Dentro desse scroll, temos uma `Column` (ou seja, os elementos são organizados 
 
 **Header (Cabeçalho)**
 
-Logo no início, temos um Container com cor de fundo vermelha escura (representando a identidade visual da marca), que envolve uma Row (linha horizontal) com espaçamento entre os elementos `(mainAxisAlignment: spaceBetween)`. À esquerda temos o nome “DBC”, escrito em uma fonte personalizada e em negrito. À direita, um `IconButton` com um ícone de “fechar” (ícone de X branco). Ao tocar nesse botão, o usuário volta para a tela anterior `(Navigator.pop)`, a menos que uma função personalizada seja passada via `onClose`.
+- Logo no início, temos um Container com cor de fundo vermelha escura (representando a identidade visual da marca), que envolve uma Row (linha horizontal) com espaçamento entre os elementos `(mainAxisAlignment: spaceBetween)`. À esquerda temos o nome “DBC”, escrito em uma fonte personalizada e em negrito. À direita, um `IconButton` com um ícone de “fechar” (ícone de X branco). Ao tocar nesse botão, o usuário volta para a tela anterior `(Navigator.pop)`, a menos que uma função personalizada seja passada via `onClose`.
 
 
 **Título do jogo**
 
-Após o cabeçalho, mostramos o nome do jogo com um `Text`, estilizado com fonte grande, em negrito e da mesma cor vermelha escura, destacando o título principal da tela.
+- Após o cabeçalho, mostramos o nome do jogo com um `Text`, estilizado com fonte grande, em negrito e da mesma cor vermelha escura, destacando o título principal da tela.
 
 
 **Imagem Principal**
 
-Depois vem a imagem principal do jogo, carregada com o Image.asset (pegando a imagem de dentro da pasta assets). Ela é exibida em um tamanho fixo (200×250), centralizada na tela.
+- Depois vem a imagem principal do jogo, carregada com o Image.asset (pegando a imagem de dentro da pasta assets). Ela é exibida em um tamanho fixo (200×250), centralizada na tela.
 
 
 **Informações**
 
-A seguir temos um Padding, que adiciona espaçamento interno, e dentro dele um RichText, que permite montar um texto com várias formatações. Ele percorre o Map<String, String> chamado info e para cada par de chave e valor (ex: “Direção: Fulano”), exibe a chave em vermelho e o valor em preto. Isso cria uma listagem visual organizada das informações importantes do jogo (como direção, estúdio, gênero, etc.).
+- A seguir temos um Padding, que adiciona espaçamento interno, e dentro dele um RichText, que permite montar um texto com várias formatações. Ele percorre o Map<String, String> chamado info e para cada par de chave e valor (ex: “Direção: Fulano”), exibe a chave em vermelho e o valor em preto. Isso cria uma listagem visual organizada das informações importantes do jogo (como direção, estúdio, gênero, etc.).
 
 
 **Sinopse**
 
-Logo abaixo, colocamos a sinopse em um Container vermelho-escuro com `padding` para dar espaço interno. O texto é escrito em branco e um pouco menor. A palavra “SINOPSE” aparece em letras maiúsculas, seguida da descrição do jogo.
+- Logo abaixo, colocamos a sinopse em um Container vermelho-escuro com `padding` para dar espaço interno. O texto é escrito em branco e um pouco menor. A palavra “SINOPSE” aparece em letras maiúsculas, seguida da descrição do jogo.
 
 
 **Botões**
 
-Depois temos uma Row(um widget que organiza seus widgets filhos em uma linha horizontal.) centralizada que possui dois `ElevatedButtons`. Um com o texto “TRAILER” e outro com “EMPRESA”. Ambos têm o texto em vermelho-escuro e estilo negrito. Eles estão prontos para serem utilizados com alguma ação (como abrir um vídeo ou levar para outra página), embora no momento estejam com ações vazias `(onPressed: () {})`.
+- Depois temos uma Row(um widget que organiza seus widgets filhos em uma linha horizontal.) centralizada que possui dois `ElevatedButtons`. Um com o texto “TRAILER” e outro com “EMPRESA”. Ambos têm o texto em vermelho-escuro e estilo negrito. Eles estão prontos para serem utilizados com alguma ação (como abrir um vídeo ou levar para outra página), embora no momento estejam com ações vazias `(onPressed: () {})`.
 
 
 **Galeria de Imagens**
 
-A seguir temos a seção de galeria. Um `SizedBox` com altura fixa (200) envolve um `ListView.separated` com rolagem vertical. Ele percorre a lista `imagensGaleria` e exibe cada imagem com largura de 150 pixels e ajuste automático (via `fit: BoxFit.cover`). As imagens são separadas umas das outras com um SizedBox de 8 pixels de altura, criando um visual limpo e bem espaçado.
+- A seguir temos a seção de galeria. Um `SizedBox` com altura fixa (200) envolve um `ListView.separated` com rolagem vertical. Ele percorre a lista `imagensGaleria` e exibe cada imagem com largura de 150 pixels e ajuste automático (via `fit: BoxFit.cover`). As imagens são separadas umas das outras com um SizedBox de 8 pixels de altura, criando um visual limpo e bem espaçado.
 
 
 **Espaçamento Final**
 
-Por fim, usamos um `SizedBox(height: 20)` apenas para dar um espaço visual ao final da tela, impedindo que o último item fique “colado” ao rodapé.
+- Por fim, usamos um `SizedBox(height: 20)` apenas para dar um espaço visual ao final da tela, impedindo que o último item fique “colado” ao rodapé.
 Esse componente `JogoDetalhes` é bem modular e foi criado justamente para facilitar a reutilização da estrutura. Basta passar os dados do jogo (como título, sinopse, imagens e informações) que ele monta automaticamente a tela com tudo organizado.
+
+---
+
+```csharp
+
+import 'package:dbc_2/paginamadmax.dart';
+import 'package:dbc_2/paginauncharted.dart';
+import 'package:flutter/material.dart';
+import 'package:dbc_2/paginainicial.dart';
+
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'DBC Games',
+      debugShowCheckedModeBanner: false,  
+      initialRoute: '/',
+      routes: {
+        '/': (_) => const PaginaInicial(),
+        '/madmax': (_) => const PaginaMadmax(),
+        '/uncharted': (_) => const PaginaUncharted(),
+      },
+    );
+  }
+}
+
+```
+
+- De inicio importamos todas as outras páginas da nossa aplicação para assim fazermos a relação com o resto do nosso script. Além de importarmos o `flutter/material.dart`, que traz todos os widgets básicos pra usar no Flutter (como `Scaffold`, `MaterialApp`, `Text`, etc.)
+
+`import 'package:dbc_2/paginainicial.dart';`
+
+`import 'package:dbc_2/paginamadmax.dart';`
+
+`import 'package:dbc_2/paginauncharted.dart';`
+
+`import 'package:flutter/material.dart';`
+
+
+Logo após vamos utilizar o runApp para iniciarmos o nosso flutter e exibirmos o nosso aplicativo.
+
+`runApp(const MyApp());`
+
+- Assim criamos a nossa classe MyApp que vai se tornar um `StatelessWidget`(Que é um Widget não possui estado mutável, ou seja, seu estado não pode ser alterado após a sua criação.) Afinal só queremos utilizar essa classe para organizar a ordem das nossa páginas. 
+Ele configura o MaterialApp, que é o componente raiz do nosso código que vai especificar o `initialRoute:` '/': quer dizer que ele quer começar pelo caminho '/', nossa primeira página. 
+
+- `routes:` é um map que relaciona caminhos específicos a determinados widgets.
+Isso quer dizer que cada rota é uma página específica, por exemplo: `'/segunda'` que é o nome da rota, um caminho que nós escolhemos pra acessar a janela `"PaginaMadmax()"`. 
+
+- `(_)` é o parâmetro que recebe o contexto, o BuildContext. Neste caso ele não é utilizado, por isso colocamos um underline pra dizer: "eu sei que ele existe, mas vou ignorá-la".
+
+- `()=> PaginaMadmax()` é uma função anônima que cria e retorna o widget PaginaMadmax.
+
+---
+
+```csharp
+
+import 'package:dbc_2/classes/jogocard.dart';
+import 'package:flutter/material.dart';
+
+
+class PaginaInicial extends StatelessWidget {
+  const PaginaInicial({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            color: const Color.fromRGBO(178, 33, 33, 1),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: const [
+                Text('DBC', style: TextStyle(color: Colors.white, fontSize: 50, fontFamily: "Buran USSR")),
+                SizedBox(height: 20),
+                Text('INSPIRAÇÕES', style: TextStyle(color: Colors.white, fontSize: 50, fontWeight: FontWeight.bold)),
+                SizedBox(height: 10),
+                Text(
+                  'Temos aqui exemplos clássicos de jogos incríveis na qual usaremos em um futuro projeto, nomeado DBC (Distribuidora, buscando criatividade).',
+                  style: TextStyle(color: Colors.white, fontSize: 20),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Container(
+              color: Colors.white,
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: const [
+                  JogoCard(
+                    titulo: 'Mad Max',
+                    imagem: 'assets/Madmax.jpg',
+                    descricao: 'Aventura Cinematográfica\nExploração\nAção',
+                    rota: '/madmax',
+                  ),
+                  JogoCard(
+                    titulo: 'Uncharted',
+                    imagem: 'assets/Uncharted.jpg',
+                    descricao: 'Aventura Cinematográfica\nExploração\nAção',
+                    rota: '/uncharted',
+                  ),
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+```
+
+
+- Começamos com o `widget Scaffold`, os quais são a base da tela e fornecem a estrutura visual para organizar o conteúdo, incluindo o body, que neste caso é o corpo da página. Dentro do Scaffold, temos um Column, que organiza os elementos da tela verticalmente, de cima para baixo.
+
+**Cabeçalho Vermelho (Container)**
+- Logo no topo temos um Container com cor vermelha escura, que ocupa toda a largura da tela `(double.infinity)` e possui padding de 16 (espaçamento interno). Dentro dele há um Column (coluna vertical) com alinhamento à esquerda `(crossAxisAlignment: CrossAxisAlignment.start)`, que organiza o seguinte conteúdo:
+
+- O nome “DBC”, com fonte grande, branca e estilizada (Buran USSR);
+
+- Um SizedBox para dar espaçamento de 20 pixels;
+
+- O título “INSPIRAÇÕES”, em fonte grande, branca e negrito;
+
+- Outro SizedBox para dar espaço de 10 pixels;
+
+- Um parágrafo descritivo, explicando o propósito da tela — mostrar inspirações de jogos para um projeto chamado DBC.
+
+- Esses textos foram todos colocados como const Text, o que é bom para desempenho já que o conteúdo não muda.
+
+
+**Conteúdo Principal (Expanded com Row e Cartões de Jogo)**
+
+Em seguida, usamos o `Expanded` — ele faz com que o conteúdo abaixo do cabeçalho ocupe o espaço restante da tela, adaptando-se ao tamanho da tela.
+
+Dentro do Expanded, temos outro Container, agora com fundo branco e padding de 16, para evitar que o conteúdo fique colado nas bordas.
+
+Dentro desse container há um Row (linha horizontal) com alinhamento centralizado e espaçamento uniforme entre os filhos `(mainAxisAlignment: MainAxisAlignment.spaceEvenly)`. Dentro dele, temos dois `widgets JogoCard`, organizados lado a lado.
+
+
+**JogoCard**
+
+- Cada JogoCard representa um jogo clicável, com:
+
+- titulo: O nome do jogo (ex: “Mad Max”);
+
+- imagem: Caminho da imagem localizada na pasta assets;
+
+- descricao: Texto de descrição (com quebras de linha);
+
+- rota: Nome da rota para onde o aplicativo deve navegar ao clicar.
+
+Esse widget é um componente reutilizável que você importou do arquivo `jogocard.dart`, permitindo que você adicione novos jogos somente criando novos `JogoCards` com as informações necessárias.
+
+---
+
+```csharp
+
+import 'package:flutter/material.dart';
+import 'package:dbc_2/classes/jogodetalhe.dart';
+
+class PaginaMadmax extends StatelessWidget {
+  const PaginaMadmax({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return JogoDetalhes(
+      titulo: 'MAD MAX',
+      imagemPrincipal: 'assets/Madmax.jpg',
+      sinopse:
+          'Torne-se Mad Max, um guerreiro solitário em um mundo selvagem pós-apocalíptico onde carros são a chave para a sobrevivência. Neste jogo de mundo aberto em terceira pessoa repleto de ação, você precisa lutar para sobreviver na Wasteland usando técnicas de combate a pé, ou no volante, contra gangues de bandidos ferozes.',
+      info: {
+        'Direção/Produção': 'Franke Rooke e John Fuller',
+        'Empresa/Estúdio': 'Avalanche Studios',
+        'Gênero': 'Ação-aventura',
+        'Lançamento': '10 de setembro de 2015',
+        'Compositor': 'Mats Lundgren',
+        'Designer': 'Magnus Nedfors',
+        'Escritor': 'Odd Ahlgren',
+        'Programador': 'Fredrik Lönn',
+      },
+      imagensGaleria: [
+        'assets/MadmaxImg1.jpg',
+        'assets/MadMaxImg2.jpg',
+        'assets/MadMaxImg3.jpg',
+        'assets/MadMaxImg4.jpg',
+        'assets/MadMaxImg5.jpg',
+      ],
+    );
+  }
+}
+
+``` 
+
+---
+
+```csharp
+
+import 'package:dbc_2/classes/jogodetalhe.dart';
+import 'package:flutter/material.dart';
+
+
+class PaginaUncharted extends StatelessWidget {
+  const PaginaUncharted({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: JogoDetalhes(
+        titulo: "UNCHARTED",
+        imagemPrincipal: "assets/Uncharted.jpg",
+        sinopse:
+            'Assuma o papel de Nathan Drake e embarque em uma jornada épica por ruínas antigas e civilizações esquecidas. Em Uncharted, a narrativa cinematográfica se une à jogabilidade envolvente para entregar uma das maiores aventuras do mundo dos games.',
+        info: {
+          "Direção/Produção": "Amy Hennig e Richard Lemarchand",
+          "Empresa/Estúdio": "Naughty Dog",
+          "Gênero": "Ação-aventura",
+          "Lançamento": "7 de dezembro de 2007",
+          "Compositor": "Greg Edmonson",
+          "Designer": "Richard Lemarchand, Hirokazu Yasuhara e Neil Druckmann.",
+          "Escritor": "Amy Hennig, Neil Druckmann e Josh Scherr.",
+          "Programador": "Pål-Kristian Engstad, Dan Liebgold e Travis McIntosh.",
+        },
+        imagensGaleria: [
+          "assets/UnchartedImg1.jpg",
+          "assets/UnchartedImg2.jpg",
+          "assets/UnchartedImg3.jpg",
+          "assets/UnchartedImg4.jpg",
+        ],
+      ),
+    );
+  }
+}
+
+```
+
+
+Temos aqui um exemplo prático da utilização da nossa classe `JogoDetalhe` e que organiza todos os elementos visuais de forma padronizada: título, imagem principal, sinopse, informações adicionais, botões e uma galeria. Esse foi repetido no script da PaginaUncharted, assim utilizamos a padronização.
