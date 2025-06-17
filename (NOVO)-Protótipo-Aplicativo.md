@@ -1,0 +1,1 @@
+# NOVO SCRIPT (Adição de classes)
