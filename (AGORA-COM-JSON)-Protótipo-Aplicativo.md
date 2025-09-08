@@ -1,5 +1,5 @@
 
-# JSON
+# ARQUIVO JSON
 
 ```Csharp
 
@@ -64,7 +64,7 @@ Este abaixo é o arquivo `"jogos.json"`. Ele funciona para armazenar todos os da
 
 ---
 
-# carregarjson
+# CARREGARJSON (NOVO SCRIPT)
 
 
 ```csharp
@@ -83,7 +83,7 @@ Future<Jogo> carregarJogo(int index) async {
 
 ---
 
-# informjogos
+# INFORMJOGOS (NOVO SCRIPT)
 
 ```csharp
 
@@ -121,6 +121,8 @@ class Jogo {
 
 ---
 
+# JOGOCARD (SEM ALTERAÇÃO)
+
 ```csharp
 
 import 'package:flutter/material.dart';
@@ -179,66 +181,7 @@ class JogoCard extends StatelessWidget {
 
 ---
 
-# jogoscard (Sem alteração)
 
-
-```csharp 
-
-import 'package:flutter/material.dart';
-
-class JogoCard extends StatelessWidget {
-  final String titulo;
-  final String imagem;
-  final String descricao;
-  final String rota;
-
-  const JogoCard({
-    super.key,
-    required this.titulo,
-    required this.imagem,
-    required this.descricao,
-    required this.rota,
-  });
-  
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        SizedBox(
-          width: 170,
-          height: 280,
-          child: Image.asset(imagem),
-        ),
-        InkWell(
-          onTap: () {
-            Navigator.pushNamed(context, rota);
-          },
-          child: _buildTituloDescricao(),
-        ),
-      ],
-    );
-  }
-  Widget _buildTituloDescricao() {
-    return Column(
-      children: [
-        Text(
-          titulo,
-          style: const TextStyle(
-            color: Color.fromRGBO(178, 33, 33, 1),
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        Text(
-          descricao,
-          textAlign: TextAlign.center,
-        ),
-      ],
-    );
-  }
-}
-
-```
 
 A classe JogoCard é um widget personalizado do tipo StatelessWidget, ou seja, é uma interface que não muda seu conteúdo durante a execução. Ela representa um card visual que exibe informações resumidas de um jogo, como a imagem, o título, uma descrição e a capacidade de navegar para outra tela ao ser clicado.
 
@@ -252,7 +195,7 @@ Esse widget foi criado para facilitar a reutilização do mesmo padrão de apres
 
 ---
 
-# jogodetalhe (Sofreu atualizações)
+# JOGODETALHE (SOFREU ATUALIZAÇÕES)
 
 ```csharp
 
@@ -434,7 +377,7 @@ class JogoDetalhes extends StatelessWidget {
 
 ---
 
-# MAIN (Sem alterações)
+# MAIN (SEM ALTERAÇÕES)
 
 
 ```csharp
@@ -495,7 +438,7 @@ Isso quer dizer que cada rota é uma página específica, por exemplo: `'/segund
 
 ---
 
-# PAGINAINICIAL
+# PAGINAINICIAL (SEM ALTERAÇÃO)
 
  ```csharp
 
@@ -603,7 +546,7 @@ Esse widget é um componente reutilizável que você importou do arquivo `jogoca
 
 ---
 
-# PAGINAMADMAX & PAGINAUNCHARTED
+# PAGINAMADMAX & PAGINAUNCHARTED (SOFREU ALTERAÇÕES)
 
 ```csharp
 
