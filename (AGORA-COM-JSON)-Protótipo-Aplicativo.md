@@ -179,9 +179,7 @@ class JogoCard extends StatelessWidget {
   }
 }
 
----
-
-
+```
 
 A classe JogoCard é um widget personalizado do tipo StatelessWidget, ou seja, é uma interface que não muda seu conteúdo durante a execução. Ela representa um card visual que exibe informações resumidas de um jogo, como a imagem, o título, uma descrição e a capacidade de navegar para outra tela ao ser clicado.
 
