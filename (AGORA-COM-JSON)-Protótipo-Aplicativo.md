@@ -432,10 +432,12 @@ Dentro desse scroll, temos uma `Column` (ou seja, os elementos são organizados 
 - Logo abaixo, colocamos a sinopse em um Container vermelho-escuro com `padding` para dar espaço interno. O texto é escrito em branco e um pouco menor. A palavra “SINOPSE” aparece em letras maiúsculas, seguida da descrição do jogo.
 
 
-### Botões _buildBotoes()** (SOFREU ALTERAÇÃO)
+### Botões _buildBotoes() (SOFREU ALTERAÇÃO)
 
 - Depois temos uma Row(um widget que organiza seus widgets filhos em uma linha horizontal.) centralizada que possui dois `ElevatedButtons`. Um com o texto “TRAILER” e outro com “EMPRESA”. Ambos têm o texto em vermelho-escuro e estilo negrito. Eles estão prontos para serem utilizados com alguma ação (como abrir um vídeo ou levar para outra página), embora no momento estejam com ações vazias `(onPressed: () {})`. 
 `NOVIDADE: Os botões agora estão conectados ao JSON via links, permitindo abrir URLs externas.
+
+Await: Só finaliza a função até que o Future complete e retorne os seus valores.
 
 
 **Galeria de Imagens _buildGaleria()**
@@ -690,3 +692,15 @@ class PaginaUncharted extends StatelessWidget {
 }
 
 ```
+
+Antes, recebiam dados manualmente. Agora usam o FutureBuilder para:
+
+- Carregar os dados do JSON via `carregarJogo(index)`.
+
+- Esperar o carregamento assíncrono.
+
+- Exibir `CircularProgressIndicator` enquanto carrega.
+
+- Criar um `JogoDetalhes` já preenchido com os dados do JSON.
+
+A vantagem é que qualquer alteração no arquivo JSON se reflete automaticamente nas páginas, sem precisar mexer no código.
