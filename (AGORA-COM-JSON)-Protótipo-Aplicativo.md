@@ -431,3 +431,247 @@ class JogoDetalhes extends StatelessWidget {
 }
 
 ```
+
+---
+
+# MAIN (Sem alterações)
+
+
+```csharp
+
+import 'package:dbc_2/paginamadmax.dart';
+import 'package:dbc_2/paginauncharted.dart';
+import 'package:flutter/material.dart';
+import 'package:dbc_2/paginainicial.dart';
+
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'DBC Games',
+      debugShowCheckedModeBanner: false,  
+      initialRoute: '/',
+      routes: {
+        '/': (_) => const PaginaInicial(),
+        '/madmax': (_) => const PaginaMadmax(),
+        '/uncharted': (_) => const PaginaUncharted(),
+      },
+    );
+  }
+}
+
+```
+
+- De inicio importamos todas as outras páginas da nossa aplicação para assim fazermos a relação com o resto do nosso script. Além de importarmos o `flutter/material.dart`, que traz todos os widgets básicos pra usar no Flutter (como `Scaffold`, `MaterialApp`, `Text`, etc.)
+
+`import 'package:dbc_2/paginainicial.dart';`
+
+`import 'package:dbc_2/paginamadmax.dart';`
+
+`import 'package:dbc_2/paginauncharted.dart';`
+
+`import 'package:flutter/material.dart';`
+
+
+Logo após vamos utilizar o runApp para iniciarmos o nosso flutter e exibirmos o nosso aplicativo.
+
+`runApp(const MyApp());`
+
+- Assim criamos a nossa classe MyApp que vai se tornar um `StatelessWidget`(Que é um Widget não possui estado mutável, ou seja, seu estado não pode ser alterado após a sua criação.) Afinal só queremos utilizar essa classe para organizar a ordem das nossa páginas. 
+Ele configura o MaterialApp, que é o componente raiz do nosso código que vai especificar o `initialRoute:` '/': quer dizer que ele quer começar pelo caminho '/', nossa primeira página. 
+
+- `routes:` é um map que relaciona caminhos específicos a determinados widgets.
+Isso quer dizer que cada rota é uma página específica, por exemplo: `'/segunda'` que é o nome da rota, um caminho que nós escolhemos pra acessar a janela `"PaginaMadmax()"`. 
+
+- `(_)` é o parâmetro que recebe o contexto, o BuildContext. Neste caso ele não é utilizado, por isso colocamos um underline pra dizer: "eu sei que ele existe, mas vou ignorá-la".
+
+- `()=> PaginaMadmax()` é uma função anônima que cria e retorna o widget PaginaMadmax.
+
+
+---
+
+# PAGINAINICIAL
+
+ ```csharp
+
+import 'package:dbc_2/classes/jogocard.dart';
+import 'package:flutter/material.dart';
+
+
+class PaginaInicial extends StatelessWidget {
+  const PaginaInicial({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            color: const Color.fromRGBO(178, 33, 33, 1),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: const [
+                Text('DBC', style: TextStyle(color: Colors.white, fontSize: 50, fontFamily: "Buran USSR")),
+                SizedBox(height: 20),
+                Text('INSPIRAÇÕES', style: TextStyle(color: Colors.white, fontSize: 50, fontWeight: FontWeight.bold)),
+                SizedBox(height: 10),
+                Text(
+                  'Temos aqui exemplos clássicos de jogos incríveis na qual usaremos em um futuro projeto, nomeado DBC (Distribuidora, buscando criatividade).',
+                  style: TextStyle(color: Colors.white, fontSize: 20),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Container(
+              color: Colors.white,
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: const [
+                  JogoCard(
+                    titulo: 'Mad Max',
+                    imagem: 'assets/Madmax.jpg',
+                    descricao: 'Aventura Cinematográfica\nExploração\nAção',
+                    rota: '/madmax',
+                  ),
+                  JogoCard(
+                    titulo: 'Uncharted',
+                    imagem: 'assets/Uncharted.jpg',
+                    descricao: 'Aventura Cinematográfica\nExploração\nAção',
+                    rota: '/uncharted',
+                  ),
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+```
+
+- Começamos com o `widget Scaffold`, os quais são a base da tela e fornecem a estrutura visual para organizar o conteúdo, incluindo o body, que neste caso é o corpo da página. Dentro do Scaffold, temos um Column, que organiza os elementos da tela verticalmente, de cima para baixo.
+
+**Cabeçalho Vermelho (Container)**
+- Logo no topo temos um Container com cor vermelha escura, que ocupa toda a largura da tela `(double.infinity)` e possui padding de 16 (espaçamento interno). Dentro dele há um Column (coluna vertical) com alinhamento à esquerda `(crossAxisAlignment: CrossAxisAlignment.start)`, que organiza o seguinte conteúdo:
+
+- O nome “DBC”, com fonte grande, branca e estilizada (Buran USSR);
+
+- Um SizedBox para dar espaçamento de 20 pixels;
+
+- O título “INSPIRAÇÕES”, em fonte grande, branca e negrito;
+
+- Outro SizedBox para dar espaço de 10 pixels;
+
+- Um parágrafo descritivo, explicando o propósito da tela — mostrar inspirações de jogos para um projeto chamado DBC.
+
+- Esses textos foram todos colocados como const Text, o que é bom para desempenho já que o conteúdo não muda.
+
+
+**Conteúdo Principal (Expanded com Row e Cartões de Jogo)**
+
+Em seguida, usamos o `Expanded` — ele faz com que o conteúdo abaixo do cabeçalho ocupe o espaço restante da tela, adaptando-se ao tamanho da tela.
+
+Dentro do Expanded, temos outro Container, agora com fundo branco e padding de 16, para evitar que o conteúdo fique colado nas bordas.
+
+Dentro desse container há um Row (linha horizontal) com alinhamento centralizado e espaçamento uniforme entre os filhos `(mainAxisAlignment: MainAxisAlignment.spaceEvenly)`. Dentro dele, temos dois `widgets JogoCard`, organizados lado a lado.
+
+
+**JogoCard**
+
+- Cada JogoCard representa um jogo clicável, com:
+
+- titulo: O nome do jogo (ex: “Mad Max”);
+
+- imagem: Caminho da imagem localizada na pasta assets;
+
+- descricao: Texto de descrição (com quebras de linha);
+
+- rota: Nome da rota para onde o aplicativo deve navegar ao clicar.
+
+Esse widget é um componente reutilizável que você importou do arquivo `jogocard.dart`, permitindo que você adicione novos jogos somente criando novos `JogoCards` com as informações necessárias.
+
+---
+
+# PAGINAMADMAX & PAGINAUNCHARTED
+
+```csharp
+
+import 'package:flutter/material.dart';
+import 'package:dbc_2/classes/jogodetalhe.dart';
+import 'package:dbc_2/classes/carregarjson.dart';
+import 'package:dbc_2/classes/informjogos.dart';
+
+class PaginaMadmax extends StatelessWidget {
+  const PaginaMadmax({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Jogo>(
+      future: carregarJogo(1), // índice 1 → Mad Max
+      builder: (context, snapshot) {
+        if (!snapshot.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final jogo = snapshot.data!;
+        return JogoDetalhes(
+          titulo: jogo.titulo,
+          imagemPrincipal: jogo.imagemPrincipal,
+          sinopse: jogo.sinopse,
+          info: jogo.info.map((k, v) =>
+              MapEntry(k, v is List ? v.join(", ") : v.toString())),
+          imagensGaleria: jogo.imagensGaleria,
+          links: jogo.links,
+        );
+      },
+    );
+  }
+}
+
+```
+
+```csharp
+
+import 'package:flutter/material.dart';
+import 'package:dbc_2/classes/jogodetalhe.dart';
+import 'package:dbc_2/classes/carregarjson.dart';
+import 'package:dbc_2/classes/informjogos.dart';
+
+class PaginaUncharted extends StatelessWidget {
+  const PaginaUncharted({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Jogo>(
+      future: carregarJogo(0), // índice 0 → Uncharted
+      builder: (context, snapshot) {
+        if (!snapshot.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final jogo = snapshot.data!;
+        return JogoDetalhes(
+          titulo: jogo.titulo,
+          imagemPrincipal: jogo.imagemPrincipal,
+          sinopse: jogo.sinopse,
+          info: jogo.info.map((k, v) =>
+              MapEntry(k, v is List ? v.join(", ") : v.toString())),
+          imagensGaleria: jogo.imagensGaleria,
+          links: jogo.links,
+        );
+      },
+    );
+  }
+}
+
+```
+```
