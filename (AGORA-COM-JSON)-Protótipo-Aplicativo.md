@@ -61,6 +61,14 @@
 ```
 Este abaixo é o arquivo `"jogos.json"`. Ele funciona para armazenar todos os dados e informações dos jogos Uncharted Drakes Fortune e MadMax. Ele auxilia deixando o script mais fácil e maleável, além de permitir uma programação mais rápido.
 
+Dentro dele temos os seguintes campos:
+
+- titulo: Nome do jogo.
+- imagemPrincipal: Caminho da imagem principal nos assets.
+- sinopse: Texto descritivo sobre o jogo.
+- info: Informações adicionais (direção, lançamento, compositor, gênero, etc.).
+- imagensGaleria: Lista de imagens adicionais para compor a galeria.
+- links: URLs externas (trailer no YouTube e site da empresa).
 
 ---
 
@@ -80,6 +88,14 @@ Future<Jogo> carregarJogo(int index) async {
 }
 
 ```
+
+Esse script é responsável por ler e decodificar o arquivo JSON dentro do app Flutter. Ele usa o rootBundle.loadString() para carregar o arquivo jogos.json, converter o texto JSON em lista (jsonDecode) e cria um objeto da classe Jogo a partir do índice informado.
+
+Exemplo:
+
+- carregarJogo(0) → Carrega Uncharted.
+
+- carregarJogo(1) → Carrega Mad Max.
 
 ---
 
@@ -118,6 +134,17 @@ class Jogo {
 
 
 ```
+
+Aqui está definido o modelo de dados do jogo:
+
+`O Dynamic é um tipo especial que aceita qualquer valor.`
+
+- titulo, imagemPrincipal, sinopse: textos básicos.
+- info: mapa de informações adicionais (pode conter strings ou listas).
+- imagensGaleria: lista de caminhos de imagens.
+- links: mapa com URLs externas (ex: trailer, site da empresa).
+- factory Jogo.fromJson: transforma o JSON em um objeto Jogo
+
 
 ---
 
@@ -372,6 +399,54 @@ class JogoDetalhes extends StatelessWidget {
 }
 
 ```
+
+- Começamos com um widget chamado `Scaffold`(é a estrutura visual básica que fornece uma estrutura para a implementação do Material Design em um aplicativo.), sendo a base estrutural de uma tela no Flutter. Ele serve como um “esqueleto” onde podemos posicionar os elementos do Material Design, como o aplicativo bar, corpo, botões flutuantes, etc.
+
+Dentro dele, usamos um `SingleChildScrollView`, o qual é um widget que permite a rolagem da tela quando o conteúdo é maior que a altura disponível. Isso é útil para garantir que todos os elementos possam ser vistos mesmo em telas menores.
+
+Dentro desse scroll, temos uma `Column` (ou seja, os elementos são organizados verticalmente).
+
+
+**Header (Cabeçalho) _buildHeader(BuildContext context)**
+
+- Logo no início, temos um Container com cor de fundo vermelha escura (representando a identidade visual da marca), que envolve uma Row (linha horizontal) com espaçamento entre os elementos `(mainAxisAlignment: spaceBetween)`. À esquerda temos o nome “DBC”, escrito em uma fonte personalizada e em negrito. À direita, um `IconButton` com um ícone de “fechar” (ícone de X branco). Ao tocar nesse botão, o usuário volta para a tela anterior `(Navigator.pop)`, a menos que uma função personalizada seja passada via `onClose`.
+
+
+**Título do jogo _buildTitulo()**
+
+- Após o cabeçalho, mostramos o nome do jogo com um `Text`, estilizado com fonte grande, em negrito e da mesma cor vermelha escura, destacando o título principal da tela.
+
+
+**Imagem Principal _buildImagemPrincipal()**
+
+- Depois vem a imagem principal do jogo, carregada com o Image.asset (pegando a imagem de dentro da pasta assets). Ela é exibida em um tamanho fixo (200×250), centralizada na tela.
+
+
+**Informações _buildInformacoes()**
+
+- A seguir temos um Padding, que adiciona espaçamento interno, e dentro dele um RichText, que permite montar um texto com várias formatações. Ele percorre o Map<String, String> chamado info e para cada par de chave e valor (ex: “Direção: Fulano”), exibe a chave em vermelho e o valor em preto. Isso cria uma listagem visual organizada das informações importantes do jogo (como direção, estúdio, gênero, etc.).
+
+
+**Sinopse buildSinopse()**
+
+- Logo abaixo, colocamos a sinopse em um Container vermelho-escuro com `padding` para dar espaço interno. O texto é escrito em branco e um pouco menor. A palavra “SINOPSE” aparece em letras maiúsculas, seguida da descrição do jogo.
+
+
+### Botões _buildBotoes()** (SOFREU ALTERAÇÃO)
+
+- Depois temos uma Row(um widget que organiza seus widgets filhos em uma linha horizontal.) centralizada que possui dois `ElevatedButtons`. Um com o texto “TRAILER” e outro com “EMPRESA”. Ambos têm o texto em vermelho-escuro e estilo negrito. Eles estão prontos para serem utilizados com alguma ação (como abrir um vídeo ou levar para outra página), embora no momento estejam com ações vazias `(onPressed: () {})`. 
+`NOVIDADE: Os botões agora estão conectados ao JSON via links, permitindo abrir URLs externas.
+
+
+**Galeria de Imagens _buildGaleria()**
+
+- A seguir temos a seção de galeria. Um `SizedBox` com altura fixa (200) envolve um `ListView.separated` com rolagem vertical. Ele percorre a lista `imagensGaleria` e exibe cada imagem com largura de 150 pixels e ajuste automático (via `fit: BoxFit.cover`). As imagens são separadas umas das outras com um SizedBox de 8 pixels de altura, criando um visual limpo e bem espaçado.
+
+
+**Espaçamento Final**
+
+- Por fim, usamos um `SizedBox(height: 20)` apenas para dar um espaço visual ao final da tela, impedindo que o último item fique “colado” ao rodapé.
+Esse componente `JogoDetalhes` é bem modular e foi criado justamente para facilitar a reutilização da estrutura. Basta passar os dados do jogo (como título, sinopse, imagens e informações) que ele monta automaticamente a tela com tudo organizado.
 
 ---
 
