@@ -1,3 +1,8 @@
+
+#JSON
+
+Este abaixo é o arquivo "jogos.json". Ele funciona para armazenar todos os dados e informações dos jogos Uncharted Drakes Fortune e MadMax. Ele auxilia deixando o script mais fácil e maleável, além de permitir uma programação mais rápido.
+
 ```Csharp
 
 [
@@ -55,4 +60,124 @@
   }
 ]
 
+```
+
+---
+
+#carregarjson
+
+
+```csharp
+
+import 'dart:convert';
+import 'package:flutter/services.dart';
+import 'informjogos.dart';
+
+Future<Jogo> carregarJogo(int index) async {
+  final String jsonString = await rootBundle.loadString('assets/json/jogos.json');
+  final List<dynamic> jsonList = jsonDecode(jsonString);
+  return Jogo.fromJson(jsonList[index]);
+}
+
+```
+
+---
+
+#informjogos
+
+```csharp
+
+class Jogo {
+  final String titulo;
+  final String imagemPrincipal;
+  final String sinopse;
+  final Map<String, dynamic> info;
+  final List<String> imagensGaleria;
+  final Map<String, String> links; // <-- novo campo
+
+  Jogo({
+    required this.titulo,
+    required this.imagemPrincipal,
+    required this.sinopse,
+    required this.info,
+    required this.imagensGaleria,
+    required this.links,
+  });
+
+  factory Jogo.fromJson(Map<String, dynamic> json) {
+    return Jogo(
+      titulo: json['titulo'],
+      imagemPrincipal: json['imagemPrincipal'],
+      sinopse: json['sinopse'],
+      info: Map<String, dynamic>.from(json['info']),
+      imagensGaleria: List<String>.from(json['imagensGaleria']),
+      links: Map<String, String>.from(json['links']),
+    );
+  }
+}
+
+
+```
+
+---
+
+```csharp
+
+import 'package:flutter/material.dart';
+
+class JogoCard extends StatelessWidget {
+  final String titulo;
+  final String imagem;
+  final String descricao;
+  final String rota;
+
+  const JogoCard({
+    super.key,
+    required this.titulo,
+    required this.imagem,
+    required this.descricao,
+    required this.rota,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(
+          width: 170,
+          height: 280,
+          child: Image.asset(imagem),
+        ),
+        InkWell(
+          onTap: () {
+            Navigator.pushNamed(context, rota);
+          },
+          child: _buildTituloDescricao(),
+        ),
+      ],
+    );
+  }
+  Widget _buildTituloDescricao() {
+    return Column(
+      children: [
+        Text(
+          titulo,
+          style: const TextStyle(
+            color: Color.fromRGBO(178, 33, 33, 1),
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        Text(
+          descricao,
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
+}
+
+---
+
+#jogoscard (Sem alteração)
 ```
