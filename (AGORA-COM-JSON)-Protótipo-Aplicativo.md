@@ -181,15 +181,6 @@ class JogoCard extends StatelessWidget {
 
 # jogoscard (Sem alteração)
 
-A classe JogoCard é um widget personalizado do tipo StatelessWidget, ou seja, é uma interface que não muda seu conteúdo durante a execução. Ela representa um card visual que exibe informações resumidas de um jogo, como a imagem, o título, uma descrição e a capacidade de navegar para outra tela ao ser clicado.
-
-Ela recebe quatro parâmetros obrigatórios dentro do método _buildTituloDescricao(): titulo (que será exibido como o nome do jogo), imagem (caminho para a imagem do jogo nos assets), descrição (uma breve descrição do jogo) e rota (que define para qual rota o aplicativo deve navegar ao clicar no card.).
-
-Visualmente, o JogoCard é construído como uma coluna vertical. Na parte de cima, há uma imagem exibida com tamanho fixo (largura 170 e altura 280). Logo abaixo, há uma área clicável criada com o widget InkWell (faz o nome do jogo ser "clicável"). Dentro dessa área há mais dois textos: o título do jogo com destaque (cor vermelha escura, tamanho grande e em negrito) e logo abaixo, a descrição centralizada.
-
-Quando o usuário toca no card, o método Navigator.pushNamed(context, rota) é acionado, levando-o para a tela definida pela rota informada no parâmetro.
-
-Esse widget foi criado para facilitar a reutilização do mesmo padrão de apresentação em vários lugares do aplicativo, especialmente na página inicial, onde vários jogos são listados.
 
 ```csharp 
 
@@ -248,3 +239,15 @@ class JogoCard extends StatelessWidget {
 }
 
 ```
+
+A classe JogoCard é um widget personalizado do tipo StatelessWidget, ou seja, é uma interface que não muda seu conteúdo durante a execução. Ela representa um card visual que exibe informações resumidas de um jogo, como a imagem, o título, uma descrição e a capacidade de navegar para outra tela ao ser clicado.
+
+Ela recebe quatro parâmetros obrigatórios dentro do método _buildTituloDescricao(): titulo (que será exibido como o nome do jogo), imagem (caminho para a imagem do jogo nos assets), descrição (uma breve descrição do jogo) e rota (que define para qual rota o aplicativo deve navegar ao clicar no card.).
+
+Visualmente, o JogoCard é construído como uma coluna vertical. Na parte de cima, há uma imagem exibida com tamanho fixo (largura 170 e altura 280). Logo abaixo, há uma área clicável criada com o widget InkWell (faz o nome do jogo ser "clicável"). Dentro dessa área há mais dois textos: o título do jogo com destaque (cor vermelha escura, tamanho grande e em negrito) e logo abaixo, a descrição centralizada.
+
+Quando o usuário toca no card, o método Navigator.pushNamed(context, rota) é acionado, levando-o para a tela definida pela rota informada no parâmetro.
+
+Esse widget foi criado para facilitar a reutilização do mesmo padrão de apresentação em vários lugares do aplicativo, especialmente na página inicial, onde vários jogos são listados.
+
+---
