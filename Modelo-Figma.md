@@ -8,7 +8,7 @@ A função serve para, quando o usuário clicar no botão, o mesmo será levado 
 - Carrossel: <br>
 Serve para colocar imagens ou textos em um lugar da aplicação sem ocupar muito espaço, para ver as outras imagens/textos o usuário precisa arrastar para ver.
 
-![Captura de tela 2025-05-19 081640](https://github.com/user-attachments/assets/6be4bb12-972d-4356-9a34-64d0b6c1aaed)
+!<img width="481" height="843" alt="image" src="https://github.com/user-attachments/assets/959c157e-dc4b-4260-ac26-2c979dbcee13" />
 
 # Página dos jogos
 
