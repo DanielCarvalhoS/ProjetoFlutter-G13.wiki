@@ -7,3 +7,5 @@
 [TELAS DO PROJETO](https://github.com/DanielCarvalhoS/ProjetoFlutter-G13/wiki/TELAS-DO-PROTÓTIPO)
 
 [VIDEO E DIAGRAMA](https://github.com/DanielCarvalhoS/ProjetoFlutter-G13/wiki/Video-&-Diagrama)
+
+[DESENVOLVIMENTO](https://github.com/DanielCarvalhoS/ProjetoFlutter-G13/wiki/DESENVOLVIMENTO)
