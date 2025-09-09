@@ -7,7 +7,7 @@ https://github.com/user-attachments/assets/12862887-33ff-42aa-ab2b-ce1981913867
 
 # Diagrama de Classe (Novo)
 
-<img width="1105" height="723" alt="image" src="https://github.com/user-attachments/assets/3c479299-ed1d-4e65-8f3d-bf6ac3a3dfe8" />
+<img width="1090" height="700" alt="image" src="https://github.com/user-attachments/assets/34445acc-ab7f-4e8f-93cd-4c36132a602d" />
 
 
 ## Diagrama de Classe (Antigos)
