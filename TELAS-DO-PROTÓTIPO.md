@@ -37,5 +37,6 @@ O carrossel armazena novamente as imagens guardadas dentro do flutter utilizando
 - Hiperlink: <br>
 Uma função que serve como um caminho para o usuário ser levado para outra página que é referenciada no texto.
 
+## NAVEGAÇÃO
 
-
+<img width="1292" height="872" alt="image" src="https://github.com/user-attachments/assets/d90d4028-5386-4beb-b59f-df9711204993" />
