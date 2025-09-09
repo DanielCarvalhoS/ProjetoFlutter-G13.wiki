@@ -670,8 +670,7 @@ class PaginaMadmax extends StatelessWidget {
           titulo: jogo.titulo,
           imagemPrincipal: jogo.imagemPrincipal,
           sinopse: jogo.sinopse,
-          info: jogo.info.map((k, v) =>
-              MapEntry(k, v is List ? v.join(", ") : v.toString())),
+          info: jogo.getInfoAsString(),
           imagensGaleria: jogo.imagensGaleria,
           links: jogo.links,
         );
@@ -679,7 +678,6 @@ class PaginaMadmax extends StatelessWidget {
     );
   }
 }
-
 ```
 
 ```csharp
@@ -705,8 +703,7 @@ class PaginaUncharted extends StatelessWidget {
           titulo: jogo.titulo,
           imagemPrincipal: jogo.imagemPrincipal,
           sinopse: jogo.sinopse,
-          info: jogo.info.map((k, v) =>
-              MapEntry(k, v is List ? v.join(", ") : v.toString())),
+          info: jogo.getInfoAsString(),
           imagensGaleria: jogo.imagensGaleria,
           links: jogo.links,
         );
@@ -714,7 +711,6 @@ class PaginaUncharted extends StatelessWidget {
     );
   }
 }
-
 ```
 
 Antes, recebiam dados manualmente. Agora usam o FutureBuilder para:
