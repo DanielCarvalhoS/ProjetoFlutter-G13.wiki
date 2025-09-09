@@ -10,10 +10,7 @@ A primeira página irá mostrar um texto sobre o aplicativo e os jogos inspiraç
 ## Widgets
 - Button: <br>
 A função serve para, quando o usuário clicar no botão, o mesmo será levado para outra pagina.<br>
-
-- Carrossel: <br>
-Serve para colocar imagens ou textos em um lugar da aplicação sem ocupar muito espaço, para ver as outras imagens/textos o usuário precisa arrastar para ver.
-
+Para trocar a página, utilizamos das rotas utilizadas no script [MAIN](https://github.com/DanielCarvalhoS/ProjetoFlutter-G13/wiki/(AGORA-COM-JSON)-Protótipo-Aplicativo#main-sem-alterações), que foi chamada utilizando a classe [JOGOCARD](https://github.com/DanielCarvalhoS/ProjetoFlutter-G13/wiki/(AGORA-COM-JSON)-Protótipo-Aplicativo#jogocard-sem-alteração), assim auxiliando na mudança de páginas.
 
 # Página dos jogos
 
@@ -28,8 +25,14 @@ Nessas páginas será onde vai ter as informações sobre os jogos. Na parte de 
 - Button: <br>
 A função serve para, quando o usuário clicar no botão, o mesmo será levado para outra pagina, como o trailer e a empresa dos respectivos jogos.<br>
 
+- Hiperlink: <br>
+Uma função que serve como um caminho para o usuário ser levado para outra página que é referenciada no texto.
+
+Para a funcionalidade do botão e hyperlink, primeiramente guardamos as informações dos links pelo [JSON](https://github.com/DanielCarvalhoS/ProjetoFlutter-G13/wiki/(AGORA-COM-JSON)-Protótipo-Aplicativo#arquivo-json), e logo em seguida utilizamos disto para efetuar a utilidade do botão em nossa classe [JOGODETALHE](https://github.com/DanielCarvalhoS/ProjetoFlutter-G13/wiki/(AGORA-COM-JSON)-Protótipo-Aplicativo#jogodetalhe-sofreu-atualizações) assim sendo chamada no script [PAGINAMADMAX OU PAGINAUNCHARTED](https://github.com/DanielCarvalhoS/ProjetoFlutter-G13/wiki/(AGORA-COM-JSON)-Protótipo-Aplicativo#paginamadmax--paginauncharted-sofreu-alterações) pelo método `"links"`.
+
 - Carrossel: <br>
 Serve para colocar imagens ou textos em um lugar da aplicação sem ocupar muito espaço, para ver as outras imagens/textos o usuário precisa arrastar para ver. <br>
+O carrossel armazena novamente as imagens guardadas dentro do flutter utilizando o arquivo [JSON](https://github.com/DanielCarvalhoS/ProjetoFlutter-G13/wiki/(AGORA-COM-JSON)-Protótipo-Aplicativo#arquivo-json) para facilitar o a manipulação. E logo em seguida foi criado um método `_buildGaleria` no script [PAGINADETALHE](https://github.com/DanielCarvalhoS/ProjetoFlutter-G13/wiki/(AGORA-COM-JSON)-Protótipo-Aplicativo#jogodetalhe-sofreu-atualizações) e assim chamado no script dos jogos. 
 
 - Hiperlink: <br>
 Uma função que serve como um caminho para o usuário ser levado para outra página que é referenciada no texto.
